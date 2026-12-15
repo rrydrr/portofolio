@@ -1,67 +1,167 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowRightIcon } from "@phosphor-icons/react/ssr";
+import { Marquee, MarqueeTrack } from "@/components/ui/Marquee";
+import { ProjectCard, type Project } from "@/components/ui/ProjectCard";
+import { SectionHeader } from "@/components/ui/SectionHeader";
+
+const FEATURED_PROJECTS: Project[] = [
+  {
+    title: "Project One",
+    description:
+      "A full-stack web application focused on clean architecture, fast performance, and intuitive user experience.",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS"],
+    href: "/projects",
+  },
+  {
+    title: "Project Two",
+    description:
+      "Developer tooling and API integration built for reliability, observability, and seamless team workflows.",
+    tags: ["React", "Node.js", "PostgreSQL"],
+    href: "/projects",
+  },
+  {
+    title: "Project Three",
+    description:
+      "Interactive interface experiment exploring responsive design systems, motion, and accessibility.",
+    tags: ["UI/UX", "Design System", "CSS"],
+    href: "/projects",
+  },
+];
+
+const SKILLS = [
+  "TypeScript",
+  "Next.js",
+  "React",
+  "Tailwind CSS",
+  "Node.js",
+  "PostgreSQL",
+  "REST & GraphQL",
+  "UI Engineering",
+];
+
+const SKILLS_REVERSED_ROW = [...SKILLS.slice(4), ...SKILLS.slice(0, 4)];
 
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center gap-10 px-6 py-16">
-      <Image
-        className="dark:invert h-5 w-[100px]"
-        src="/next.svg"
-        alt="Next.js logo"
-        width={100}
-        height={20}
-        priority
-      />
-      <div className="flex flex-col items-start gap-4">
-        <h1 className="max-w-md text-3xl font-semibold leading-10 tracking-tight text-foreground">
-          To get started, edit the{" "}
-          <code className="rounded bg-foreground/[.06] px-1.5 py-0.5 font-mono text-[0.9em]">
-            page.tsx
-          </code>{" "}
-          file.
-        </h1>
-        <p className="max-w-md text-lg leading-8 text-foreground/60">
-          Looking for a starting point or more instructions? Head over to{" "}
-          <a
-            href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            className="font-medium text-foreground underline underline-offset-4"
-          >
-            Templates
-          </a>{" "}
-          or the{" "}
-          <a
-            href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            className="font-medium text-foreground underline underline-offset-4"
-          >
-            Learning
-          </a>{" "}
-          center.
-        </p>
-      </div>
-      <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-        <a
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-opacity hover:opacity-85 md:w-[158px]"
-          href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-20 px-6 py-16 sm:py-24">
+      {/* Hero Section */}
+      <section className="grid items-center gap-10 md:grid-cols-[1.2fr_0.8fr]">
+        <div className="flex flex-col items-start gap-6">
+          <div className="flex flex-col gap-4">
+            <h1 className="text-4xl font-semibold leading-tight tracking-tight text-foreground sm:text-5xl">
+              Hi, I&apos;m <span className="font-mono">rrydrr</span>.
+              <br />
+              I build clean, fast web experiences.
+            </h1>
+            <p className="max-w-xl text-base leading-7 text-foreground/65 sm:text-lg">
+              Software developer focused on modern web applications, thoughtful
+              interfaces, and maintainable systems from concept to production.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-4 pt-2 text-sm font-medium">
+            <Link
+              href="/projects"
+              className="inline-flex h-11 items-center gap-2 rounded-full bg-foreground px-6 text-background transition-opacity hover:opacity-85"
+            >
+              View Projects
+              <ArrowRightIcon size={16} aria-hidden="true" />
+            </Link>
+            <Link
+              href="/contact"
+              className="inline-flex h-11 items-center gap-2 rounded-full border border-foreground/15 px-6 text-foreground transition-colors hover:bg-foreground/5"
+            >
+              Get in Touch
+            </Link>
+          </div>
+        </div>
+
+        {/* Hero Image Placeholder */}
+        <div
+          role="img"
+          aria-label="Portfolio portrait placeholder"
+          className="relative aspect-square w-full max-w-sm justify-self-center overflow-hidden rounded-2xl border border-foreground/10 bg-red-500 md:justify-self-end"
         >
-          <Image
-            className="dark:invert h-[14px] w-4"
-            src="/vercel.svg"
-            alt="Vercel logomark"
-            width={16}
-            height={14}
-          />
-          Deploy Now
-        </a>
-        <a
-          className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-foreground/15 px-5 transition-colors hover:bg-foreground/5 md:w-[158px]"
-          href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Documentation
-        </a>
-      </div>
+          <div className="flex h-full w-full items-end p-5">
+            <span className="rounded-md bg-background/90 px-2.5 py-1 font-mono text-xs text-foreground">
+              image placeholder
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* Selected Projects */}
+      <section aria-labelledby="projects-heading" className="flex flex-col gap-8">
+        <SectionHeader
+          eyebrow="Selected Work"
+          title="Featured Projects"
+          headingId="projects-heading"
+          actionLabel="All projects"
+          actionHref="/projects"
+        />
+
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {FEATURED_PROJECTS.map((project) => (
+            <ProjectCard key={project.title} project={project} />
+          ))}
+        </div>
+      </section>
+
+      {/* Skills & About Teaser */}
+      <section
+        aria-labelledby="about-heading"
+        className="grid gap-8 rounded-2xl border border-foreground/10 p-6 sm:p-8 md:grid-cols-2"
+      >
+        <div className="flex flex-col justify-between gap-4">
+          <div className="flex flex-col gap-3">
+            <p className="font-mono text-xs uppercase tracking-wider text-foreground/50">
+              About &amp; Stack
+            </p>
+            <h2
+              id="about-heading"
+              className="text-2xl font-semibold tracking-tight text-foreground"
+            >
+              Tools I work with
+            </h2>
+            <p className="text-sm leading-6 text-foreground/65">
+              I enjoy working across the stack with type-safe tooling, component
+              design systems, and pragmatic backend architecture.
+            </p>
+          </div>
+          <div>
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline underline-offset-4 transition-opacity hover:opacity-75"
+            >
+              More about me
+              <ArrowRightIcon size={14} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+
+        <Marquee>
+          <MarqueeTrack>
+            {SKILLS.map((skill) => (
+              <span
+                key={skill}
+                className="shrink-0 rounded-full border border-foreground/15 px-3.5 py-1.5 font-mono text-xs text-foreground/80"
+              >
+                {skill}
+              </span>
+            ))}
+          </MarqueeTrack>
+          <MarqueeTrack reverse>
+            {SKILLS_REVERSED_ROW.map((skill) => (
+              <span
+                key={skill}
+                className="shrink-0 rounded-full border border-foreground/15 px-3.5 py-1.5 font-mono text-xs text-foreground/80"
+              >
+                {skill}
+              </span>
+            ))}
+          </MarqueeTrack>
+        </Marquee>
+      </section>
     </main>
   );
 }
