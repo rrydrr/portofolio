@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { Moon, Sun } from "@phosphor-icons/react";
+import { MoonIcon, SunIcon } from "@phosphor-icons/react/ssr";
 
 const THEME_CHANGE_EVENT = "theme-change";
 
@@ -68,9 +68,9 @@ export function ThemeToggle() {
     >
       {mounted ? (
         isDark ? (
-          <Sun size={18} aria-hidden="true" />
+          <SunIcon size={18} aria-hidden="true" />
         ) : (
-          <Moon size={18} aria-hidden="true" />
+          <MoonIcon size={18} aria-hidden="true" />
         )
       ) : (
         <span className="h-[18px] w-[18px]" aria-hidden="true" />
