@@ -63,11 +63,11 @@ export function ProjectCard({ project, className = "" }: ProjectCardProps) {
           </p>
         </div>
 
-        <ul className="flex flex-wrap gap-2 pt-1">
+        <ul className="flex flex-wrap gap-1.5 pt-1">
           {project.tags.map((tag) => (
             <li
               key={tag}
-              className="rounded-md bg-foreground/[.06] px-2 py-0.5 font-mono text-xs text-foreground/75"
+              className="flex-auto rounded-md border border-foreground/10 bg-foreground/[.04] px-2.5 py-1 text-center font-mono text-xs text-foreground/75"
             >
               {tag}
             </li>

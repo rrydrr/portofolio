@@ -1,45 +1,10 @@
 import Link from "next/link";
 import { ArrowRightIcon } from "@phosphor-icons/react/ssr";
 import { Marquee, MarqueeTrack } from "@/components/ui/Marquee";
-import { ProjectCard, type Project } from "@/components/ui/ProjectCard";
+import { ProjectCard } from "@/components/ui/ProjectCard";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-
-const FEATURED_PROJECTS: Project[] = [
-  {
-    title: "Project One",
-    description:
-      "A full-stack web application focused on clean architecture, fast performance, and intuitive user experience.",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS"],
-    href: "/projects",
-  },
-  {
-    title: "Project Two",
-    description:
-      "Developer tooling and API integration built for reliability, observability, and seamless team workflows.",
-    tags: ["React", "Node.js", "PostgreSQL"],
-    href: "/projects",
-  },
-  {
-    title: "Project Three",
-    description:
-      "Interactive interface experiment exploring responsive design systems, motion, and accessibility.",
-    tags: ["UI/UX", "Design System", "CSS"],
-    href: "/projects",
-  },
-];
-
-const SKILLS = [
-  "TypeScript",
-  "Next.js",
-  "React",
-  "Tailwind CSS",
-  "Node.js",
-  "PostgreSQL",
-  "REST & GraphQL",
-  "UI Engineering",
-];
-
-const SKILLS_REVERSED_ROW = [...SKILLS.slice(4), ...SKILLS.slice(0, 4)];
+import { FEATURED_PROJECTS } from "@/data/projects";
+import { TECH_STACK, TECH_STACK_REVERSED } from "@/data/skills";
 
 export default function Home() {
   return (
@@ -141,7 +106,7 @@ export default function Home() {
 
         <Marquee>
           <MarqueeTrack>
-            {SKILLS.map((skill) => (
+            {TECH_STACK.map((skill) => (
               <span
                 key={skill}
                 className="shrink-0 rounded-full border border-foreground/15 px-3.5 py-1.5 font-mono text-xs text-foreground/80"
@@ -151,7 +116,7 @@ export default function Home() {
             ))}
           </MarqueeTrack>
           <MarqueeTrack reverse>
-            {SKILLS_REVERSED_ROW.map((skill) => (
+            {TECH_STACK_REVERSED.map((skill) => (
               <span
                 key={skill}
                 className="shrink-0 rounded-full border border-foreground/15 px-3.5 py-1.5 font-mono text-xs text-foreground/80"
