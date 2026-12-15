@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo, Fira_Code } from "next/font/google";
 import "./globals.css";
+import { Header } from "@/components/ui/Header";
 
 const archivo = Archivo({
   variable: "--font-archivo",
@@ -24,7 +25,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="id"
       className={`${archivo.variable} ${firaCode.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <Header />
+        {children}
+      </body>
     </html>
   );
 }

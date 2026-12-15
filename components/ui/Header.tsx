@@ -1,0 +1,114 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { List, X } from "@phosphor-icons/react";
+
+export type NavItem = {
+  label: string;
+  href: string;
+};
+
+const DEFAULT_NAV_ITEMS: NavItem[] = [
+  { label: "Home", href: "/" },
+  { label: "Projects", href: "/projects" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+];
+
+type HeaderProps = {
+  brand?: string;
+  items?: NavItem[];
+};
+
+export function Header({
+  brand = "rrydrr",
+  items = DEFAULT_NAV_ITEMS,
+}: HeaderProps) {
+  const pathname = usePathname();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  return (
+    <header className="sticky top-0 z-50 w-full border-b border-foreground/10 bg-background/80 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
+        <Link
+          href="/"
+          className="font-mono text-base font-semibold tracking-tight text-foreground transition-opacity hover:opacity-80"
+        >
+          {brand}
+        </Link>
+
+        {/* Desktop navigation */}
+        <nav aria-label="Main navigation" className="hidden items-center gap-6 sm:flex">
+          {items.map((item) => {
+            const isActive =
+              item.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(item.href);
+
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`text-sm transition-colors ${
+                  isActive
+                    ? "font-medium text-foreground"
+                    : "text-foreground/60 hover:text-foreground"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Mobile menu toggle */}
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-nav"
+          className="inline-flex items-center justify-center rounded-md p-2 text-foreground/80 transition-colors hover:bg-foreground/5 hover:text-foreground sm:hidden"
+        >
+          {mobileOpen ? <X size={20} /> : <List size={20} />}
+        </button>
+      </div>
+
+      {/* Mobile navigation */}
+      {mobileOpen && (
+        <nav
+          id="mobile-nav"
+          aria-label="Mobile navigation"
+          className="border-t border-foreground/10 bg-background px-6 py-4 sm:hidden"
+        >
+          <ul className="flex flex-col gap-3">
+            {items.map((item) => {
+              const isActive =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(item.href);
+
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={`block py-1 text-sm transition-colors ${
+                      isActive
+                        ? "font-medium text-foreground"
+                        : "text-foreground/60 hover:text-foreground"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      )}
+    </header>
+  );
+}
