@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { List, X } from "@phosphor-icons/react";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 export type NavItem = {
   label: string;
@@ -39,41 +40,45 @@ export function Header({
           {brand}
         </Link>
 
-        {/* Desktop navigation */}
-        <nav aria-label="Main navigation" className="hidden items-center gap-6 sm:flex">
-          {items.map((item) => {
-            const isActive =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(item.href);
+        <div className="flex items-center gap-2 sm:gap-6">
+          {/* Desktop navigation */}
+          <nav aria-label="Main navigation" className="hidden items-center gap-6 sm:flex">
+            {items.map((item) => {
+              const isActive =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(item.href);
 
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`text-sm transition-colors ${
-                  isActive
-                    ? "font-medium text-foreground"
-                    : "text-foreground/60 hover:text-foreground"
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`text-sm transition-colors ${
+                    isActive
+                      ? "font-medium text-foreground"
+                      : "text-foreground/60 hover:text-foreground"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
 
-        {/* Mobile menu toggle */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-nav"
-          className="inline-flex items-center justify-center rounded-md p-2 text-foreground/80 transition-colors hover:bg-foreground/5 hover:text-foreground sm:hidden"
-        >
-          {mobileOpen ? <X size={20} /> : <List size={20} />}
-        </button>
+          <ThemeToggle />
+
+          {/* Mobile menu toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav"
+            className="inline-flex items-center justify-center rounded-md p-2 text-foreground/80 transition-colors hover:bg-foreground/5 hover:text-foreground sm:hidden"
+          >
+            {mobileOpen ? <X size={20} /> : <List size={20} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile navigation */}
