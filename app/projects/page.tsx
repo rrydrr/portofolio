@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRightIcon } from "@phosphor-icons/react/ssr";
+import { CtaBanner } from "@/components/ui/CtaBanner";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { PROJECTS } from "@/data/projects";
@@ -33,23 +32,12 @@ export default function ProjectsPage() {
         </div>
       </section>
 
-      <section className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-foreground/10 p-6 sm:flex-row sm:items-center sm:p-8">
-        <div className="flex flex-col gap-1.5">
-          <h2 className="text-xl font-semibold tracking-tight text-foreground">
-            Have a project in mind?
-          </h2>
-          <p className="text-sm leading-6 text-foreground/65">
-            Let&apos;s discuss how we can work together on your next idea.
-          </p>
-        </div>
-        <Link
-          href="/contact"
-          className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-foreground px-6 text-sm font-medium text-background transition-opacity hover:opacity-85"
-        >
-          Get in Touch
-          <ArrowRightIcon size={16} aria-hidden="true" />
-        </Link>
-      </section>
+      <CtaBanner
+        title="Have a project in mind?"
+        description="Let's discuss how we can work together on your next idea."
+        actionLabel="Get in Touch"
+        actionHref="/contact"
+      />
     </main>
   );
 }
