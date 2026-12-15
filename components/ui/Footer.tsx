@@ -5,6 +5,7 @@ import {
   GithubLogoIcon,
   LinkedinLogoIcon,
 } from "@phosphor-icons/react/ssr";
+import { CurrentYear } from "@/components/ui/CurrentYear";
 
 export type FooterLink = {
   label: string;
@@ -42,13 +43,11 @@ export function Footer({
   brand = "rrydrr",
   links = DEFAULT_LINKS,
 }: FooterProps) {
-  const year = new Date().getFullYear();
-
   return (
     <footer className="mt-auto w-full border-t border-foreground/10 bg-background">
       <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 py-6 sm:flex-row">
         <p className="font-mono text-xs text-foreground/60">
-          © {year} {brand}. All rights reserved.
+          © <CurrentYear /> {brand}. All rights reserved.
         </p>
 
         <nav aria-label="Footer navigation" className="flex items-center gap-6">
