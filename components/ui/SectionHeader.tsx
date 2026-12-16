@@ -1,11 +1,12 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRightIcon } from "@phosphor-icons/react/ssr";
 
 type SectionHeaderProps = {
-  eyebrow?: string;
-  title: string;
+  eyebrow?: ReactNode;
+  title: ReactNode;
   headingId?: string;
-  actionLabel?: string;
+  actionLabel?: ReactNode;
   actionHref?: string;
   className?: string;
 };

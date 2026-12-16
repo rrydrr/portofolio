@@ -1,10 +1,34 @@
 import Link from "next/link";
 import { ArrowRightIcon } from "@phosphor-icons/react/ssr";
+import { LocalizedText } from "@/components/ui/LocalizedText";
 import { Marquee, MarqueeTrack } from "@/components/ui/Marquee";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { FEATURED_PROJECTS } from "@/data/projects";
 import { TECH_STACK, TECH_STACK_REVERSED } from "@/data/skills";
+import { getCmsProjects } from "@/lib/cms";
+
+async function FeaturedProjectsGrid() {
+  const projects = await getCmsProjects({ featured: true, limit: 3 });
+
+  if (projects.length === 0) {
+    return (
+      <p className="rounded-xl border border-foreground/10 p-6 text-sm text-foreground/65">
+        <LocalizedText
+          en="No featured projects published yet."
+          id="Belum ada proyek unggulan yang dipublikasikan."
+        />
+      </p>
+    );
+  }
+
+  return (
+    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {projects.map((project) => (
+        <ProjectCard key={project.slug ?? project.title} project={project} />
+      ))}
+    </div>
+  );
+}
 
 export default function Home() {
   return (
@@ -14,13 +38,19 @@ export default function Home() {
         <div className="flex flex-col items-start gap-6">
           <div className="flex flex-col gap-4">
             <h1 className="text-4xl font-semibold leading-tight tracking-tight text-foreground sm:text-5xl">
-              Hi, I&apos;m <span className="font-mono">rrydrr</span>.
+              <LocalizedText en="Hi, I'm " id="Halo, saya " />
+              <span className="font-mono">rrydrr</span>.
               <br />
-              I build clean, fast web experiences.
+              <LocalizedText
+                en="I build clean, fast web experiences."
+                id="Saya membangun pengalaman web yang bersih dan cepat."
+              />
             </h1>
             <p className="max-w-xl text-base leading-7 text-foreground/65 sm:text-lg">
-              Software developer focused on modern web applications, thoughtful
-              interfaces, and maintainable systems from concept to production.
+              <LocalizedText
+                en="Software developer focused on modern web applications, thoughtful interfaces, and maintainable systems from concept to production."
+                id="Pengembang perangkat lunak yang berfokus pada aplikasi web modern, antarmuka yang matang, dan sistem yang mudah dirawat dari konsep hingga produksi."
+              />
             </p>
           </div>
 
@@ -29,14 +59,14 @@ export default function Home() {
               href="/projects"
               className="inline-flex h-11 items-center gap-2 rounded-full bg-foreground px-6 text-background transition-opacity hover:opacity-85"
             >
-              View Projects
+              <LocalizedText en="View Projects" id="Lihat Proyek" />
               <ArrowRightIcon size={16} aria-hidden="true" />
             </Link>
             <Link
               href="/contact"
               className="inline-flex h-11 items-center gap-2 rounded-full border border-foreground/15 px-6 text-foreground transition-colors hover:bg-foreground/5"
             >
-              Get in Touch
+              <LocalizedText en="Get in Touch" id="Hubungi Saya" />
             </Link>
           </div>
         </div>
@@ -58,18 +88,14 @@ export default function Home() {
       {/* Selected Projects */}
       <section aria-labelledby="projects-heading" className="flex flex-col gap-8">
         <SectionHeader
-          eyebrow="Selected Work"
-          title="Featured Projects"
+          eyebrow={<LocalizedText en="Selected Work" id="Karya Pilihan" />}
+          title={<LocalizedText en="Featured Projects" id="Proyek Unggulan" />}
           headingId="projects-heading"
-          actionLabel="All projects"
+          actionLabel={<LocalizedText en="All projects" id="Semua proyek" />}
           actionHref="/projects"
         />
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURED_PROJECTS.map((project) => (
-            <ProjectCard key={project.title} project={project} />
-          ))}
-        </div>
+        <FeaturedProjectsGrid />
       </section>
 
       {/* Skills & About Teaser */}
@@ -80,17 +106,22 @@ export default function Home() {
         <div className="flex flex-col justify-between gap-4">
           <div className="flex flex-col gap-3">
             <p className="font-mono text-xs uppercase tracking-wider text-foreground/50">
-              About &amp; Stack
+              <LocalizedText en="About & Stack" id="Tentang & Teknologi" />
             </p>
             <h2
               id="about-heading"
               className="text-2xl font-semibold tracking-tight text-foreground"
             >
-              Tools I work with
+              <LocalizedText
+                en="Tools I work with"
+                id="Teknologi yang saya gunakan"
+              />
             </h2>
             <p className="text-sm leading-6 text-foreground/65">
-              I enjoy working across the stack with type-safe tooling, component
-              design systems, and pragmatic backend architecture.
+              <LocalizedText
+                en="I enjoy working across the stack with type-safe tooling, component design systems, and pragmatic backend architecture."
+                id="Saya senang bekerja di seluruh stack dengan perkakas type-safe, sistem desain komponen, dan arsitektur backend yang pragmatis."
+              />
             </p>
           </div>
           <div>
@@ -98,7 +129,7 @@ export default function Home() {
               href="/about"
               className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline underline-offset-4 transition-opacity hover:opacity-75"
             >
-              More about me
+              <LocalizedText en="More about me" id="Selengkapnya tentang saya" />
               <ArrowRightIcon size={14} aria-hidden="true" />
             </Link>
           </div>

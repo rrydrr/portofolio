@@ -1,8 +1,11 @@
+import type { ReactNode } from "react";
+
 export type TimelineEntry = {
-  period: string;
-  title: string;
-  organization: string;
-  description: string;
+  key?: string;
+  period: ReactNode;
+  title: ReactNode;
+  organization: ReactNode;
+  description: ReactNode;
 };
 
 type TimelineItemProps = {

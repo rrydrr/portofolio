@@ -1,65 +1,77 @@
-import Link from "next/link";
-import Image from "next/image";
-import { ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
+"use client";
 
-export type Project = {
-  title: string;
-  description: string;
-  tags: string[];
-  href: string;
-  external?: boolean;
-  imageSrc?: string;
-  imageAlt?: string;
-};
+import Link from "next/link";
+import { ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
+import { ProjectCardImage } from "@/components/ui/ProjectCardImage";
+import { resolveProjectTranslation, type Project } from "@/lib/i18n";
+import { useLocale } from "@/lib/locale";
+
+export type { Project };
 
 type ProjectCardProps = {
   project: Project;
   className?: string;
+  eager?: boolean;
 };
 
-export function ProjectCard({ project, className = "" }: ProjectCardProps) {
+export function ProjectCard({
+  project,
+  className = "",
+  eager = true,
+}: ProjectCardProps) {
+  const locale = useLocale();
+  const { title, description, imageAlt } = resolveProjectTranslation(
+    project,
+    locale,
+  );
   const linkProps = project.external
     ? { target: "_blank", rel: "noopener noreferrer" }
     : {};
+  const previewAlt =
+    imageAlt ??
+    (locale === "id" ? `Pratinjau ${title}` : `${title} preview`);
+  const linkAriaLabel =
+    locale === "id" ? `Lihat ${title}` : `View ${title}`;
 
   return (
     <article
       className={`group flex flex-col overflow-hidden rounded-xl border border-foreground/10 bg-background transition-colors hover:border-foreground/25 ${className}`}
     >
-      <div className="relative aspect-video w-full overflow-hidden bg-red-500">
-        {project.imageSrc ? (
-          <Image
-            src={project.imageSrc}
-            alt={project.imageAlt ?? `${project.title} preview`}
-            fill
-            className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-          />
-        ) : (
+      {project.imageSrc ? (
+        <ProjectCardImage
+          src={project.imageSrc}
+          alt={previewAlt}
+          eager={eager}
+        />
+      ) : (
+        <div className="relative aspect-video w-full overflow-hidden bg-red-500">
           <div
             role="img"
-            aria-label={project.imageAlt ?? `${project.title} preview placeholder`}
+            aria-label={previewAlt}
             className="h-full w-full"
           />
-        )}
-      </div>
+        </div>
+      )}
 
       <div className="flex flex-1 flex-col justify-between gap-4 p-5">
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-lg font-semibold tracking-tight text-foreground">
-              {project.title}
+              {title}
             </h3>
-            <Link
-              href={project.href}
-              aria-label={`View ${project.title}`}
-              className="text-foreground/50 transition-colors group-hover:text-foreground"
-              {...linkProps}
-            >
-              <ArrowUpRightIcon size={18} aria-hidden="true" />
-            </Link>
+            {project.href && (
+              <Link
+                href={project.href}
+                aria-label={linkAriaLabel}
+                className="text-foreground/50 transition-colors group-hover:text-foreground"
+                {...linkProps}
+              >
+                <ArrowUpRightIcon size={18} aria-hidden="true" />
+              </Link>
+            )}
           </div>
           <p className="text-sm leading-6 text-foreground/65">
-            {project.description}
+            {description}
           </p>
         </div>
 

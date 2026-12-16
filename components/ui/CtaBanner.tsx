@@ -1,10 +1,11 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRightIcon } from "@phosphor-icons/react/ssr";
 
 type CtaBannerProps = {
-  title: string;
-  description: string;
-  actionLabel: string;
+  title: ReactNode;
+  description: ReactNode;
+  actionLabel: ReactNode;
   actionHref: string;
   className?: string;
 };

@@ -1,8 +1,10 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Archivo, Fira_Code } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/ui/Header";
 import { Footer } from "@/components/ui/Footer";
+import { NavigationLoader } from "@/components/ui/NavigationLoader";
 
 const archivo = Archivo({
   variable: "--font-archivo",
@@ -30,6 +32,10 @@ const THEME_INIT_SCRIPT = `
     } else {
       document.documentElement.classList.remove("dark");
     }
+    var storedLocale = localStorage.getItem("locale");
+    if (storedLocale === "en" || storedLocale === "id") {
+      document.documentElement.lang = storedLocale;
+    }
   } catch (e) {}
 })();
 `;
@@ -37,7 +43,7 @@ const THEME_INIT_SCRIPT = `
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="id"
+      lang="en"
       suppressHydrationWarning
       className={`${archivo.variable} ${firaCode.variable} h-full antialiased`}
     >
@@ -46,6 +52,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-full flex flex-col">
         <Header />
+        <Suspense fallback={null}>
+          <NavigationLoader />
+        </Suspense>
         {children}
         <Footer />
       </body>

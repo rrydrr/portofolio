@@ -1,26 +1,30 @@
 "use client";
 
-import { useState } from "react";
 import { GlobeIcon } from "@phosphor-icons/react/ssr";
-
-type Locale = "en" | "id";
+import { setLocale, useLocale } from "@/lib/locale";
 
 /**
- * Placeholder language switcher button for the header.
+ * Switches the active site language between English (EN) and Indonesian (ID).
  */
 export function LanguageSwitcher() {
-  const [locale, setLocale] = useState<Locale>("id");
+  const locale = useLocale();
+  const nextLocale = locale === "id" ? "en" : "id";
 
   function toggleLocale() {
-    setLocale((prev) => (prev === "id" ? "en" : "id"));
+    setLocale(nextLocale);
   }
+
+  const label =
+    locale === "id"
+      ? "Ganti bahasa ke English (saat ini ID)"
+      : "Switch language to Bahasa Indonesia (current EN)";
 
   return (
     <button
       type="button"
       onClick={toggleLocale}
-      aria-label={`Switch language, current ${locale.toUpperCase()} (placeholder)`}
-      title="Language switcher (placeholder)"
+      aria-label={label}
+      title={label}
       className="inline-flex h-9 items-center gap-1.5 rounded-md px-2 font-mono text-xs leading-none font-medium text-foreground/80 transition-colors hover:bg-foreground/5 hover:text-foreground"
     >
       <GlobeIcon size={16} aria-hidden="true" />

@@ -6,17 +6,19 @@ import { usePathname } from "next/navigation";
 import { ListIcon, XIcon } from "@phosphor-icons/react/ssr";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { useLocale } from "@/lib/locale";
 
 export type NavItem = {
     label: string;
+    labelId?: string;
     href: string;
 };
 
 const DEFAULT_NAV_ITEMS: NavItem[] = [
-    { label: "Home", href: "/" },
-    { label: "Projects", href: "/projects" },
-    { label: "About", href: "/about" },
-    { label: "Contact", href: "/contact" },
+    { label: "Home", labelId: "Beranda", href: "/" },
+    { label: "Projects", labelId: "Proyek", href: "/projects" },
+    { label: "About", labelId: "Tentang", href: "/about" },
+    { label: "Contact", labelId: "Kontak", href: "/contact" },
 ];
 
 type HeaderProps = {
@@ -29,6 +31,7 @@ export function Header({
     items = DEFAULT_NAV_ITEMS,
 }: HeaderProps) {
     const pathname = usePathname();
+    const locale = useLocale();
     const [mobileOpen, setMobileOpen] = useState(false);
 
     return (
@@ -59,7 +62,7 @@ export function Header({
                                             : "text-foreground/60 hover:text-foreground"
                                         }`}
                                 >
-                                    {item.label}
+                                    {locale === "id" ? (item.labelId ?? item.label) : item.label}
                                 </Link>
                             );
                         })}

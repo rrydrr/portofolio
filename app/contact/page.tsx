@@ -9,6 +9,7 @@ import {
   ContactLinkCard,
   type ContactChannel,
 } from "@/components/ui/ContactLinkCard";
+import { LocalizedText } from "@/components/ui/LocalizedText";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
 export const metadata: Metadata = {
@@ -45,13 +46,15 @@ export default function ContactPage() {
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-12 px-6 py-16 sm:py-24">
       <section aria-labelledby="contact-page-heading" className="flex flex-col gap-4">
         <SectionHeader
-          eyebrow="Contact"
-          title="Get in Touch"
+          eyebrow={<LocalizedText en="Contact" id="Kontak" />}
+          title={<LocalizedText en="Get in Touch" id="Hubungi Saya" />}
           headingId="contact-page-heading"
         />
         <p className="max-w-2xl text-base leading-7 text-foreground/65">
-          Have a project, collaboration, or question in mind? Send a message
-          below or reach out directly through any of these channels.
+          <LocalizedText
+            en="Have a project, collaboration, or question in mind? Send a message below or reach out directly through any of these channels."
+            id="Punya proyek, rencana kolaborasi, atau pertanyaan? Kirim pesan di bawah ini atau hubungi langsung melalui kanal berikut."
+          />
         </p>
       </section>
 

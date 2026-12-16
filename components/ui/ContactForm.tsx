@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { PaperPlaneTiltIcon } from "@phosphor-icons/react/ssr";
+import { useLocale } from "@/lib/locale";
 
 export type ContactFormValues = {
   name: string;
@@ -18,6 +19,8 @@ export function ContactForm({
   onSubmitValues,
   className = "",
 }: ContactFormProps) {
+  const locale = useLocale();
+  const isId = locale === "id";
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -42,7 +45,7 @@ export function ContactForm({
           htmlFor="contact-name"
           className="font-mono text-xs uppercase tracking-wider text-foreground/70"
         >
-          Name
+          {isId ? "Nama" : "Name"}
         </label>
         <input
           id="contact-name"
@@ -54,7 +57,7 @@ export function ContactForm({
             setName(e.target.value);
             if (submitted) setSubmitted(false);
           }}
-          placeholder="Your name"
+          placeholder={isId ? "Nama kamu" : "Your name"}
           className="h-11 rounded-lg border border-foreground/15 bg-background px-3.5 text-sm text-foreground placeholder:text-foreground/40 focus:border-foreground/40 focus:outline-none"
         />
       </div>
@@ -76,7 +79,7 @@ export function ContactForm({
             setEmail(e.target.value);
             if (submitted) setSubmitted(false);
           }}
-          placeholder="you@example.com"
+          placeholder={isId ? "kamu@contoh.com" : "you@example.com"}
           className="h-11 rounded-lg border border-foreground/15 bg-background px-3.5 text-sm text-foreground placeholder:text-foreground/40 focus:border-foreground/40 focus:outline-none"
         />
       </div>
@@ -86,7 +89,7 @@ export function ContactForm({
           htmlFor="contact-message"
           className="font-mono text-xs uppercase tracking-wider text-foreground/70"
         >
-          Message
+          {isId ? "Pesan" : "Message"}
         </label>
         <textarea
           id="contact-message"
@@ -98,7 +101,11 @@ export function ContactForm({
             setMessage(e.target.value);
             if (submitted) setSubmitted(false);
           }}
-          placeholder="Tell me about your project or idea..."
+          placeholder={
+            isId
+              ? "Ceritakan proyek atau ide kamu..."
+              : "Tell me about your project or idea..."
+          }
           className="resize-y rounded-lg border border-foreground/15 bg-background p-3.5 text-sm text-foreground placeholder:text-foreground/40 focus:border-foreground/40 focus:outline-none"
         />
       </div>
@@ -108,13 +115,15 @@ export function ContactForm({
           type="submit"
           className="inline-flex h-11 items-center gap-2 rounded-full bg-foreground px-6 text-sm font-medium text-background transition-opacity hover:opacity-85"
         >
-          Send Message
+          {isId ? "Kirim Pesan" : "Send Message"}
           <PaperPlaneTiltIcon size={16} aria-hidden="true" />
         </button>
 
         {submitted && (
           <p role="status" className="font-mono text-xs text-foreground/70">
-            Message prepared. Thanks for reaching out!
+            {isId
+              ? "Pesan siap dikirim. Terima kasih sudah menghubungi!"
+              : "Message prepared. Thanks for reaching out!"}
           </p>
         )}
       </div>
